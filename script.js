@@ -102,8 +102,10 @@
         function getContext() {
             const AudioCtx = global.AudioContext || global.webkitAudioContext;
             if (!AudioCtx) return null;
+            // iOS 16.4+: play even when the ringer switch is on silent
+            if (global.navigator.audioSession) global.navigator.audioSession.type = 'playback';
             if (!context) context = new AudioCtx();
-            if (context.state === 'suspended') context.resume().catch(() => { });
+            if (context.state !== 'running') context.resume().catch(() => { });
             return context;
         }
 
@@ -152,7 +154,7 @@
             if (!audio) return;
 
             master = audio.createGain();
-            master.gain.value = 0.32;
+            master.gain.value = 0.9;
             master.connect(audio.destination);
             scheduleNext();
         }
@@ -1135,3 +1137,13 @@
         init();
     }
 })(window);
+
+/* ===== no pinch zoom (iOS ignores the viewport setting) ===== */
+document.addEventListener('touchmove', (event) => {
+    if (event.touches.length > 1) event.preventDefault();
+}, { passive: false });
+
+// Stop a two-finger pinch as soon as the second finger lands
+document.addEventListener('touchstart', (event) => {
+    if (event.touches.length > 1) event.preventDefault();
+}, { passive: false });
