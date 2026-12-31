@@ -1185,56 +1185,21 @@ body::after {
     animation-delay: calc(var(--gait, 0s) + var(--step, 0s));
 }
 
-.d-body {
-    --move: d-body;
-}
-
-.d-neck {
-    --move: d-neck;
-    transform-origin: 40px -4px;
-}
-
-.d-hu {
-    --move: d-hu;
-}
-
-.d-hl {
-    --move: d-hl;
-}
-
-.d-fu {
-    --move: d-fu;
-}
-
-.d-fl {
-    --move: d-fl;
-}
+.d-body { --move: d-body; }
+.d-neck { --move: d-neck; transform-origin: 40px -4px; }
+.d-hu { --move: d-hu; }
+.d-hl { --move: d-hl; }
+.d-fu { --move: d-fu; }
+.d-fl { --move: d-fl; }
 
 /* hind pair pushes first, front pair lands half a stride later */
-.d-hu.d-near,
-.d-hl.d-near {
-    --step: 0s;
-}
-
-.d-hu.d-far,
-.d-hl.d-far {
-    --step: -.07s;
-}
-
-.d-fu.d-near,
-.d-fl.d-near {
-    --step: -.36s;
-}
-
-.d-fu.d-far,
-.d-fl.d-far {
-    --step: -.43s;
-}
+.d-hu.d-near, .d-hl.d-near { --step: 0s; }
+.d-hu.d-far, .d-hl.d-far { --step: -.07s; }
+.d-fu.d-near, .d-fl.d-near { --step: -.36s; }
+.d-fu.d-far, .d-fl.d-far { --step: -.43s; }
 
 @keyframes d-body {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: translateY(1px) rotate(-3deg);
     }
 
@@ -1250,11 +1215,8 @@ body::after {
         transform: translateY(-4px) rotate(0deg);
     }
 }
-
 @keyframes d-neck {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: rotate(3deg);
     }
 
@@ -1262,11 +1224,8 @@ body::after {
         transform: rotate(-5deg);
     }
 }
-
 @keyframes d-hu {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: rotate(-38deg);
     }
 
@@ -1290,11 +1249,8 @@ body::after {
         transform: rotate(-42deg);
     }
 }
-
 @keyframes d-hl {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: rotate(0deg);
     }
 
@@ -1318,11 +1274,8 @@ body::after {
         transform: rotate(-22deg);
     }
 }
-
 @keyframes d-fu {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: rotate(-32deg);
     }
 
@@ -1346,11 +1299,8 @@ body::after {
         transform: rotate(-46deg);
     }
 }
-
 @keyframes d-fl {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: rotate(4deg);
     }
 
