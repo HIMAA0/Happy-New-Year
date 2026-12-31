@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#090a24">
+    <meta name="description" content="جواب راس السنة... بيتفتح أول ما ٢٠٢٧ تبدأ">
+    <title>جواب راس السنة</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="كتم الصوت"
+        title="تشغيل / كتم الصوت">
+        <svg class="sound-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path class="sound-toggle__waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+            <path class="sound-toggle__slash" d="m16 9 5 6m0-6-5 6" />
+        </svg>
+    </button>
+
+    <main id="home" class="stage">
+        <header class="stage__header">
+            <p class="eyebrow"><span class="eyebrow__line"></span>١ يناير ٢٠٢٧<span class="eyebrow__line"></span></p>
+            <h1 id="title" class="stage__title">ليكي جواب عندي</h1>
+        </header>
+
+        <button id="env" class="envelope" type="button" aria-label="الظرف">
+            <span class="envelope__paper"></span>
+            <span class="envelope__front"></span>
+            <span class="envelope__flap"></span>
+            <span class="envelope__seal" aria-hidden="true">♥</span>
+        </button>
+
+        <section class="countdown" aria-label="العد التنازلي">
+            <div id="time" class="countdown__grid" role="timer"></div>
+            <p id="hint" class="stage__hint" aria-live="polite">مش هيتفتح غير لما ٢٠٢٧ تيجي</p>
+        </section>
+    </main>
+
+    <div id="letter-view" class="letter-view" hidden>
+        <article id="letter" class="letter" aria-label="جواب راس السنة">
+            <div class="letter__hearts" aria-hidden="true">
+                <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+                <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+            </div>
+            <h2 class="letter__title">رفروفتي حبيبتي،</h2>
+            <div class="letter__body">
+                <p>كل سنة وإنتي طيبة يا أحلى حاجة حصلتلي. الساعة جت ١٢ والناس كلها نازلة تهيّص، وأنا فرحتي إني داخل
+                    السنة دي وإنتي معايا.</p>
+                <p>بصي، السنة اللي فاتت كان فيها الحلو وفيها الوحش، بس وإنتي جنبي كله كان بيعدّي. ضحكة منك كانت
+                    بتعدلّي مودي، وأول ما أسمع صوتك بهدا.</p>
+                <p>شكرًا إنك بتستحمليني وأنا متعصب بس إنتي السبب بقى يا بيبي، منا مش مجنون، بنكشك يا بيبي. المهم
+                    وبتفرحيلي من قلبك وأنا مبسوط. يمكن عمري ما قلتهالك، بس أنا شايف كل
+                    حاجة صغيرة بتعمليها علشاني.</p>
+                <p>السنة دي نفسي أشوفك مبسوطة أوي وفرحانة وبتوصلي لكل اللي نفسك فيه وده اللي أنا عايش علشانه، إنك تفضلي
+                    دايمًا بخير ومبسوطة وفرحانة. ونفسي أبقى ضهرك، وصاحبك اللي تحكيله أي حاجة،
+                    وحبيبك اللي مبيزهقش من رغيك.</p>
+                <p>وعد مني هسمعك أكتر واحبك كل ثانية بتعدي علينا وهحاول ها هحاول اتعصب عليكي أقل، ولو زعلتك هصالحك زي ما
+                    إنتي عارفة ومعودك مفيش يوم يعدي علينا واحنا زعلانين من بعض وواخدك حضني ومراضيكي. وكل سنة هتعدي
+                    هتلاقيني بحبك
+                    أكتر.</p>
+                <p>إنتي مش حبيبتي وبس، إنتي البيت اللي برتاح فيه. كل سنة وإحنا مع بعض ♥</p>
+            </div>
+            <p class="letter__ornament" aria-hidden="true">♥ ❦ ♥</p>
+        </article>
+
+        <section id="extras" class="extras" aria-label="حاجات تانية">
+            <section class="extras__section reveal">
+                <h3 class="extras__title">حاجات فيكي بتجنني <span aria-hidden="true">♥</span></h3>
+                <p class="extras__lead">دوسي على أي كارت وشوفي أنا قصدي إيه</p>
+                <div id="reasons" class="reasons-grid"></div>
+            </section>
+
+            <section class="extras__section reveal daily-section">
+                <h3 class="extras__title">كلمتين النهارده <span aria-hidden="true">✦</span></h3>
+                <p id="daily-text" class="daily-note__text"></p>
+                <p id="daily-date" class="daily-note__date"></p>
+            </section>
+
+            <section class="extras__section reveal secret-section">
+                <h3 class="extras__title">استني، لسه فيه حاجة <span aria-hidden="true">💌</span></h3>
+                <p class="extras__lead">مخبيهالك هنا من بدري...</p>
+                <button id="secret-btn" class="secret-card" type="button" aria-expanded="false">
+                    <span class="secret-card__seal" aria-hidden="true">♥</span>
+                    <span class="secret-card__hint">دوسي على القلب</span>
+                    <span id="secret-text" class="secret-card__text" hidden></span>
+                </button>
+            </section>
+
+            <section class="extras__section reveal wish-section">
+                <h3 class="extras__title">ابعتي أمنيتك للقمر <span aria-hidden="true">🌙</span></h3>
+                <p class="extras__lead">هي أمنية واحدة بس، فكري براحتك قبل ما تبعتيها</p>
+
+                <div id="moon-scene" class="moon-scene">
+                    <svg id="moon-svg" viewBox="0 0 400 420" role="img" aria-label="بابا نويل بيوصل أمنيتك للقمر">
+                        <defs>
+                            <radialGradient id="halo">
+                                <stop offset="0" stop-color="#fff0c4" stop-opacity=".6" />
+                                <stop offset="1" stop-color="#fff0c4" stop-opacity="0" />
+                            </radialGradient>
+                            <linearGradient id="ms-red" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#f0608a" />
+                                <stop offset="0.5" stop-color="#b4234a" />
+                                <stop offset="1" stop-color="#73102b" />
+                            </linearGradient>
+                            <linearGradient id="ms-gold" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#fff3cf" />
+                                <stop offset="0.5" stop-color="#f2c46d" />
+                                <stop offset="1" stop-color="#a9772f" />
+                            </linearGradient>
+                            <linearGradient id="ms-fur" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#e2b282" />
+                                <stop offset="0.55" stop-color="#a86e4a" />
+                                <stop offset="1" stop-color="#67392d" />
+                            </linearGradient>
+                        </defs>
+                        <g fill="#fff8e8">
+                            <circle class="ms-star" style="animation-delay:-1.4s" cx="294" cy="246" r="1" />
+                            <circle class="ms-star" style="animation-delay:-1.5s" cx="308" cy="105" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-2.4s" cx="251" cy="330" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-2.4s" cx="56" cy="236" r="1" />
+                            <circle class="ms-star" style="animation-delay:-0.4s" cx="283" cy="363" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-0.1s" cx="210" cy="239" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-2.2s" cx="340" cy="88" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-0.0s" cx="278" cy="40" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-0.1s" cx="131" cy="315" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-2.3s" cx="175" cy="233" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-2.5s" cx="273" cy="127" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-0.9s" cx="10" cy="347" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-1.4s" cx="150" cy="216" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-3.0s" cx="50" cy="370" r="1" />
+                            <circle class="ms-star" style="animation-delay:-0.9s" cx="125" cy="270" r="1" />
+                            <circle class="ms-star" style="animation-delay:-0.1s" cx="296" cy="63" r="1" />
+                            <circle class="ms-star" style="animation-delay:-0.3s" cx="156" cy="205" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-2.9s" cx="358" cy="8" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-0.6s" cx="34" cy="248" r="1" />
+                            <circle class="ms-star" style="animation-delay:-2.9s" cx="211" cy="222" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-1.7s" cx="109" cy="353" r="1" />
+                            <circle class="ms-star" style="animation-delay:-1.0s" cx="167" cy="178" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-2.9s" cx="68" cy="76" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-2.1s" cx="13" cy="38" r="1" />
+                            <circle class="ms-star" style="animation-delay:-2.4s" cx="98" cy="357" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-0.6s" cx="268" cy="105" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-2.3s" cx="222" cy="337" r="1" />
+                            <circle class="ms-star" style="animation-delay:-0.3s" cx="223" cy="116" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-0.8s" cx="311" cy="163" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-0.6s" cx="209" cy="316" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-1.7s" cx="29" cy="82" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-1.3s" cx="12" cy="320" r="1" />
+                            <circle class="ms-star" style="animation-delay:-2.5s" cx="205" cy="45" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-0.3s" cx="306" cy="333" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-0.0s" cx="196" cy="198" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-1.4s" cx="308" cy="255" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-0.4s" cx="205" cy="101" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-0.5s" cx="124" cy="320" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-2.2s" cx="89" cy="386" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-2.8s" cx="108" cy="359" r="1" />
+                            <circle class="ms-star" style="animation-delay:-2.6s" cx="317" cy="48" r="1" />
+                            <circle class="ms-star" style="animation-delay:-0.1s" cx="63" cy="27" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-2.9s" cx="130" cy="386" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-1.2s" cx="223" cy="313" r="1" />
+                            <circle class="ms-star" style="animation-delay:-0.9s" cx="97" cy="376" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-0.4s" cx="253" cy="294" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-2.6s" cx="322" cy="45" r="1" />
+                            <circle class="ms-star" style="animation-delay:-0.6s" cx="112" cy="16" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-0.8s" cx="236" cy="135" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-0.1s" cx="152" cy="196" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-1.7s" cx="75" cy="55" r="1" />
+                            <circle class="ms-star" style="animation-delay:-0.4s" cx="238" cy="177" r="1.5" />
+                            <circle class="ms-star" style="animation-delay:-2.2s" cx="275" cy="307" r="0.7" />
+                            <circle class="ms-star" style="animation-delay:-1.8s" cx="17" cy="251" r="1" />
+                            <circle class="ms-star" style="animation-delay:-2.1s" cx="25" cy="18" r="1.5" />
+                        </g>
+                        <g id="ms-moon" transform="translate(290 105)">
+                            <circle class="ms-halo" r="118" fill="url(#halo)" />
+                            <circle r="66" fill="#ffedb8" />
+                            <g fill="#ecd592">
+                                <circle cx="-30" cy="-22" r="11" />
+                                <circle cx="34" cy="18" r="9" />
+                                <circle cx="26" cy="-36" r="6" />
+                                <circle cx="-22" cy="34" r="7" />
+                            </g>
+                            <circle class="ms-ripple" r="66" fill="none" stroke="#fff0c4" stroke-width="3" />
+                            <circle class="ms-ripple ms-ripple--late" r="66" fill="none" stroke="#f2c46d"
+                                stroke-width="2" />
+                            <g class="ms-landed">
+                                <g transform="rotate(-8) scale(1.35)">
+                                    <rect x="-17" y="-11" width="34" height="22" rx="3" fill="#fffaf0"
+                                        stroke="#b98a3e" />
+                                    <path d="M-17 -10 L0 3 L17 -10" fill="none" stroke="#b98a3e" />
+                                    <circle cy="3" r="4.5" fill="#b4234a" />
+                                </g>
+                                <path class="ms-heart" d="M0 -26 c-18 -12 -10 -28 0 -16 c10 -12 18 4 0 16Z"
+                                    fill="#e4527a" />
+                            </g>
+                        </g>
+                        <path d="M0 388 Q100 352 200 384 T400 374 L400 420 L0 420Z" fill="#241448" />
+                        <g id="ms-trail" fill="#f2c46d"></g>
+                        <g id="ms-sleigh" transform="translate(92 340)">
+                            <defs>
+                                <g id="ms-deer">
+                                    <g class="d-body">
+                                        <g transform="translate(-28 3) scale(1.18)">
+                                            <g class="d-hu d-far">
+                                                <path d="M-9 -4 C-1 -10 11 -5 9 3 L-7 18 L-13 14 Z" fill="#6b4030" />
+                                                <g transform="translate(-10 16)">
+                                                    <g class="d-hl d-far">
+                                                        <path d="M-3 -2 L3 0 L7 15 L3 17 Z" fill="#4d2c22" />
+                                                        <path d="M2 15 L8 14 L11 20 L3 21 Z" fill="#2a1712" />
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                        <g transform="translate(34 7) scale(1.18)">
+                                            <g class="d-fu d-far">
+                                                <path d="M-7 -4 C0 -9 9 -4 7 3 L3 17 L-3 17 Z" fill="#6b4030" />
+                                                <g transform="translate(0 16)">
+                                                    <g class="d-fl d-far">
+                                                        <path d="M-3 -1 L3 -1 L2 15 L-2 15 Z" fill="#4d2c22" />
+                                                        <path d="M-3 14 L3 14 L5 20 L-3 20 Z" fill="#2a1712" />
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                        <!-- tail -->
+                                        <path d="M-40 -5 C-48 -13 -55 -10 -53 -4 C-50 0 -45 1 -39 3 Z" fill="#f1dcc0" />
+                                        <!-- torso -->
+                                        <path
+                                            d="M-43 1 C-42 -11 -27 -14 -13 -10 C2 -6 15 -13 30 -12 C45 -11 53 -2 49 8 C45 18 33 19 22 16 C7 12 -5 12 -17 15 C-33 18 -44 12 -43 1 Z"
+                                            fill="url(#ms-fur)" />
+                                        <path d="M-27 13 C-9 8 9 9 29 16 C12 18 -4 13 -27 13 Z" fill="#f3d9b8"
+                                            opacity=".55" />
+                                        <path
+                                            d="M-42 -3 C-36 -9 -32 -9 -30 -6 C-36 -2 -37 5 -36 11 C-42 8 -44 3 -42 -3 Z"
+                                            fill="#f1dcc0" opacity=".85" />
+                                        <g class="d-neck">
+                                            <!-- far antler -->
+                                            <path d="M58 -33 C49 -44 46 -53 52 -62 M49 -47 L41 -52 M50 -56 L45 -61"
+                                                stroke="#8a6530" stroke-width="2.4" stroke-linecap="round"
+                                                fill="none" />
+                                            <!-- neck and head -->
+                                            <path
+                                                d="M30 -10 C42 -16 47 -29 58 -35 C66 -39 71 -34 74 -30 L84 -24 C88 -21 86 -15 81 -15 C75 -15 69 -17 65 -17 C57 -10 57 3 47 11 Z"
+                                                fill="url(#ms-fur)" />
+                                            <path
+                                                d="M62 -17 C55 -9 55 4 45 13 L44 9 L41 11 L42 5 L39 5 C47 -2 51 -13 62 -17 Z"
+                                                fill="#f3e2c8" />
+                                            <path d="M74 -27 L84 -23 C87 -20 85 -16 81 -16 C77 -16 74 -18 72 -20 Z"
+                                                fill="#d8b893" />
+                                            <ellipse cx="82.5" cy="-21" rx="2.8" ry="2.3" fill="#2b1712" />
+                                            <path d="M76 -17 L82 -17" stroke="#4a2a20" stroke-width=".8" />
+                                            <path d="M58 -33 C52 -34 48 -39 47 -43 C54 -43 59 -39 62 -35 Z"
+                                                fill="#8a5840" />
+                                            <ellipse cx="68.5" cy="-28" rx="2.1" ry="1.8" fill="#1f0f12" />
+                                            <circle cx="69.2" cy="-28.6" r=".6" fill="#fff" />
+                                            <!-- near antler -->
+                                            <path
+                                                d="M63 -36 C54 -47 53 -59 63 -67 M55 -47 L46 -50 M55 -57 L49 -63 M63 -67 L71 -68 M62 -37 C68 -42 75 -43 80 -39 M74 -42 L78 -47"
+                                                stroke="url(#ms-gold)" stroke-width="2.8" stroke-linecap="round"
+                                                fill="none" />
+                                            <!-- collar -->
+                                            <path d="M44 -15 C49 -8 54 -5 59 -6" stroke="#b4234a" stroke-width="4.5"
+                                                fill="none" />
+                                            <circle cx="53" cy="-3" r="3.6" fill="url(#ms-gold)" />
+                                        </g>
+                                        <path d="M-4 -8 C5 0 6 7 3 13" stroke="#b4234a" stroke-width="6" fill="none" />
+                                        <g transform="translate(-25 5) scale(1.18)">
+                                            <g class="d-hu d-near">
+                                                <path d="M-9 -4 C-1 -10 11 -5 9 3 L-7 18 L-13 14 Z"
+                                                    fill="url(#ms-fur)" />
+                                                <g transform="translate(-10 16)">
+                                                    <g class="d-hl d-near">
+                                                        <path d="M-3 -2 L3 0 L7 15 L3 17 Z" fill="#7a4a37" />
+                                                        <path d="M2 15 L8 14 L11 20 L3 21 Z" fill="#2a1712" />
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                        <g transform="translate(37 8) scale(1.18)">
+                                            <g class="d-fu d-near">
+                                                <path d="M-7 -4 C0 -9 9 -4 7 3 L3 17 L-3 17 Z" fill="url(#ms-fur)" />
+                                                <g transform="translate(0 16)">
+                                                    <g class="d-fl d-near">
+                                                        <path d="M-3 -1 L3 -1 L2 15 L-2 15 Z" fill="#7a4a37" />
+                                                        <path d="M-3 14 L3 14 L5 20 L-3 20 Z" fill="#2a1712" />
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </defs>
+                            <!-- same artwork scale for sleigh and team; origin sits under Santa -->
+                            <g transform="scale(.4) translate(-215 -255)">
+                                <path d="M300 232 C350 232 390 224 432 214 M300 240 C390 250 470 220 540 186"
+                                    stroke="url(#ms-gold)" stroke-width="3" fill="none" />
+                                <g class="ms-bob ms-bob--far">
+                                    <g transform="translate(548 176)">
+                                        <use href="#ms-deer" style="--gait: -.31s" />
+                                        <g class="d-body" style="--gait: -.31s">
+                                            <g class="d-neck">
+                                                <circle class="ms-nose" cx="84" cy="-21" r="13" fill="#ff5a72"
+                                                    opacity=".35" />
+                                                <circle cx="84" cy="-21" r="4.5" fill="#ff4d68" />
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                                <g class="ms-bob ms-bob--near">
+                                    <g transform="translate(432 216) scale(1.1)">
+                                        <use href="#ms-deer" />
+
+                                    </g>
+                                </g>
+                                <g class="ms-bob">
+                                    <!-- gift sack -->
+                                    <path d="M136 250 C120 222 140 196 164 204 C188 204 204 230 190 252Z" fill="#6f1230"
+                                        stroke="url(#ms-gold)" stroke-width="2.5" />
+                                    <path d="M154 205 C150 192 160 190 164 199 C170 188 182 194 172 206Z"
+                                        fill="#8c1534" />
+                                    <path d="M153 207 Q164 212 175 207" stroke="url(#ms-gold)" stroke-width="4"
+                                        fill="none" />
+                                    <!-- Santa -->
+                                    <path d="M184 250 C180 220 192 202 212 200 C232 198 246 216 246 250Z"
+                                        fill="url(#ms-red)" />
+                                    <path d="M213 204 V250" stroke="#fff4e2" stroke-width="7" />
+                                    <path d="M182 234 H247" stroke="#2a1420" stroke-width="9" />
+                                    <rect x="206" y="229" width="14" height="11" rx="2" fill="none"
+                                        stroke="url(#ms-gold)" stroke-width="3" />
+                                    <circle cx="214" cy="184" r="15" fill="#f6d0b0" />
+                                    <path
+                                        d="M197 184 C190 204 204 224 218 219 C230 216 236 200 231 186 C226 194 220 192 214 193 C208 192 202 194 197 184Z"
+                                        fill="#fffaf0" />
+                                    <path
+                                        d="M214 191 C208 188 201 192 200 197 C207 199 212 197 214 193 C216 197 222 199 229 196 C227 190 220 188 214 191Z"
+                                        fill="#fff" stroke="#e6d8c8" stroke-width="1" />
+                                    <circle cx="208" cy="181" r="1.8" fill="#2a1420" />
+                                    <circle cx="221" cy="181" r="1.8" fill="#2a1420" />
+                                    <path d="M203 176 q5 -4 10 0 M217 176 q5 -4 10 0" stroke="#fff" stroke-width="2.6"
+                                        fill="none" stroke-linecap="round" />
+                                    <circle cx="216" cy="187" r="3.6" fill="#e9978c" />
+                                    <path d="M198 173 C202 150 232 150 238 166 L246 180 C236 176 232 172 230 175Z"
+                                        fill="url(#ms-red)" />
+                                    <rect x="195" y="169" width="39" height="9" rx="4.5" fill="#fffaf0" />
+                                    <circle cx="247" cy="183" r="6.5" fill="#fffaf0" />
+                                    <path d="M232 216 C246 228 270 230 296 228" stroke="url(#ms-red)" stroke-width="13"
+                                        stroke-linecap="round" fill="none" />
+                                    <path d="M286 222 v13" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" />
+                                    <circle cx="298" cy="229" r="7" fill="#2a1420" />
+                                    <!-- sleigh body and runner -->
+                                    <path
+                                        d="M116 236 C110 250 116 272 136 280 C172 292 250 288 282 272 C304 261 314 246 318 228 C300 242 284 246 262 244 C220 240 184 244 156 246 C138 247 126 244 116 236Z"
+                                        fill="url(#ms-red)" stroke="url(#ms-gold)" stroke-width="3.5" />
+                                    <path d="M116 236 C102 232 100 216 112 212 C122 210 126 222 117 224"
+                                        stroke="url(#ms-gold)" stroke-width="5" fill="none" stroke-linecap="round" />
+                                    <path d="M134 264 C174 276 244 274 290 252" stroke="#fff0c4" stroke-width="2"
+                                        opacity=".7" fill="none" />
+                                    <path d="M204 254 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1Z"
+                                        fill="url(#ms-gold)" />
+                                    <path d="M156 284 L152 300 M262 281 L268 298" stroke="url(#ms-gold)"
+                                        stroke-width="5" stroke-linecap="round" />
+                                    <path
+                                        d="M112 296 C160 308 262 308 310 294 C332 286 340 268 326 262 C316 260 312 272 322 274"
+                                        stroke="url(#ms-gold)" stroke-width="6" fill="none" stroke-linecap="round" />
+                                </g>
+                            </g>
+                        </g>
+                        <g id="ms-letter" transform="translate(62 320)" opacity="0">
+                            <rect x="-17" y="-11" width="34" height="22" rx="3" fill="#fffaf0" stroke="#b98a3e" />
+                            <path d="M-17 -10 L0 3 L17 -10" fill="none" stroke="#b98a3e" />
+                            <circle cy="3" r="4.5" fill="#b4234a" />
+                        </g>
+                    </svg>
+                </div>
+                <form id="wish-form" class="wish-form">
+                    <input id="wish-input" class="wish-form__input" type="text" maxlength="90" required
+                        placeholder="اكتبي أمنيتك هنا..." aria-label="أمنيتك للقمر" autocomplete="off">
+                    <button class="pill-btn pill-btn--gold" type="submit">طيّريها</button>
+                </form>
+                <p id="moon-reply" class="moon-reply" aria-live="polite" hidden></p>
+                <div id="wish-kept" class="wish-kept" hidden>
+                    <p class="wish-kept__label">أمنيتك اللي شايلها القمر</p>
+                    <p id="wish-kept-text" class="wish-kept__text"></p>
+                </div>
+            </section>
+
+            <footer class="extras__footer reveal">
+                <p class="extras__footer-line">كل سنة وإنتي معايا ♥</p>
+                <div class="footer-actions">
+                    <button id="firework-btn" class="footer-action" type="button">✦ فرقعي صواريخ</button>
+                    <span class="footer-actions__dot" aria-hidden="true">·</span>
+                    <button id="replay" class="footer-action" type="button">↺ اقري الجواب تاني</button>
+                </div>
+            </footer>
+        </section>
+    </div>
+
+    <script defer src="script.js"></script>
+</body>
+
+</html>
